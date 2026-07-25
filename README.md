@@ -24,31 +24,31 @@ The platform handles complex real-world real estate operations, including **stri
 
 HomeHub is built using **Domain-Driven Design (DDD)**, **Clean Architecture**, and **CQRS (Command Query Responsibility Segregation)** with **MediatR** to ensure strict separation of concerns, high testability, and enterprise scalability.
 
-```mermaid
-graph TD
-    Client[Angular 20 Dynamic SPA] -->|Dynamic Subdomain & X-Tenant-Id| API[ASP.NET Core Web API Gateway]
+flowchart TD
+    Client["Angular 20 Dynamic SPA"] -->|"Dynamic Subdomain & X-Tenant-Id"| API["ASP.NET Core Web API Gateway"]
     
-    subgraph Security & Tenant Scope Layer
-        API --> Auth[JWT & Custom Claims Auth]
-        Auth --> Middleware[TenantResolutionMiddleware]
-        Middleware --> Scope[Scoped ITenantContext]
+    subgraph Security["Security & Tenant Scope Layer"]
+        API --> Auth["JWT & Custom Claims Auth"]
+        Auth --> Middleware["TenantResolutionMiddleware"]
+        Middleware --> Scope["Scoped ITenantContext"]
     end
 
-    subgraph Backend Core - Clean Architecture
-        Scope --> CQRS[MediatR CQRS Pipeline]
-        CQRS --> Handlers[Command / Query Handlers]
-        Handlers --> Domain[Domain Aggregates & Business Rules]
-        Handlers --> Services[Infrastructure & External Services]
+    subgraph Backend["Backend Core - Clean Architecture"]
+        Scope --> CQRS["MediatR CQRS Pipeline"]
+        CQRS --> Handlers["Command / Query Handlers"]
+        Handlers --> Domain["Domain Aggregates & Business Rules"]
+        Handlers --> Services["Infrastructure & External Services"]
     end
 
-    subgraph Data & Storage Layer
-        Handlers --> EF[EF Core DbContext]
-        EF --> Filter[Global EF Query Filters: CompanyId == TenantContext]
-        Filter --> DB[(MS SQL Server Database)]
+    subgraph Data["Data & Storage Layer"]
+        Handlers --> EF["EF Core DbContext"]
+        EF --> Filter["Global Query Filters: CompanyId == TenantContext"]
+        Filter --> DB[("MS SQL Server Database")]
     end
 
-    subgraph External Integrations
-        Services --> MPesa[Safaricom M-Pesa FinTech Gateway]
-        Services --> Comms[SMTP / ExpressSMS / Meta WhatsApp API]
-        Services --> DataEng[Excel Parsing Engine - Utility Billing]
+    subgraph External["External Integrations"]
+        Services --> MPesa["Safaricom M-Pesa FinTech Gateway"]
+        Services --> Comms["SMTP / ExpressSMS / Meta WhatsApp API"]
+        Services --> DataEng["Excel Parsing Engine - Utility Billing"]
     end
+
